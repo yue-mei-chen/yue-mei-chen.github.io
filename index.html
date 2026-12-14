@@ -1,4 +1,8 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>陳月美 Chen Yue-mei</title><style>#stats,#picks{display:grid;gap:9px;grid-template-columns:repeat(3,1fr)}
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>陳月美 Chen Yue-mei｜91 歲阿嬤硬舉 50 公斤・國際新聞與影音</title>
+<meta name="google-site-verification" content="cVwlxMEYPQ8a1YyD8lVWo9UilOKUN_v07EULxxN52Xs" />
+<link rel="canonical" href="https://yue-mei-chen.github.io/"><meta name="description" content="從日常重量訓練到台北銀髮健身錦標賽，91 歲陳月美阿嬤從硬舉 45 公斤到挑戰 50 公斤。瀏覽美聯社、知新聞、中央社與公視等國內外報導、專訪及影片。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://yue-mei-chen.github.io/", "name": "陳月美 Chen Yue-mei｜91 歲阿嬤硬舉 50 公斤・國際新聞與影音", "description": "從日常重量訓練到台北銀髮健身錦標賽，91 歲陳月美阿嬤從硬舉 45 公斤到挑戰 50 公斤。瀏覽美聯社、知新聞、中央社與公視等國內外報導、專訪及影片。", "inLanguage": ["zh-Hant", "en"], "about": {"@type": "Person", "name": "陳月美", "alternateName": "Chen Yue-mei"}, "isPartOf": {"@type": "WebSite", "name": "陳月美 Chen Yue-mei", "url": "https://yue-mei-chen.github.io/"}}</script><style>#stats,#picks{display:grid;gap:9px;grid-template-columns:repeat(3,1fr)}
 #stats{grid-template-columns:repeat(4,1fr);background:#e5f3eb;padding:14px 0;border-radius:14px;text-align:center;font-size:clamp(11px,2vw,14px);gap:0}
 #stats b{display:block;color:#104d48;font-size:clamp(17px,4vw,26px);line-height:1.3}
 #stats div+div{border-left:1px solid #bbd5ca}
@@ -168,7 +172,7 @@ function bind(node,english,attr){
 }
 bind(one('.bar small'),'Updated through Dec 14, 2026')
 bind(one('h1'),'Chen Yue-mei')
-bind(one('title'),'Chen Yue-mei')
+bind(one('title'),'Chen Yue-mei | Deadlifting 50 kg at 91 · News and videos')
 bind(one('.story'),'2026 timeline','aria-label')
 bind(one('nav'),'Filter stories','aria-label')
 bind(one('nav strong'),'Filters')
@@ -337,5 +341,36 @@ function onRead(){
 addEventListener('scroll',onRead,{passive:true})
 mobile.addEventListener('change',()=>{manual=false;setBar(false);startY=scrollY})
 rail.addEventListener('focusout',()=>{startY=scrollY})
+const refreshYouTube=async()=>{
+ if(location.hostname!=='yue-mei-chen.github.io')return
+ try{
+ const result=await fetch('https://raw.githubusercontent.com/yue-mei-chen/yue-mei-chen.github.io/main/youtube.json',{referrerPolicy:'no-referrer',credentials:'omit'})
+ if(!result.ok)return
+ const payload=await result.json()
+ if(!/^\d{4}-\d\d-\d\d$/.test(payload.date)||!payload.videos)return
+ let count=0
+ rows.forEach((row,i)=>{
+ const link=new URL(row.querySelector('section a').href)
+ if(!['youtube.com','www.youtube.com'].includes(link.hostname))return
+ const stats=payload.videos[link.searchParams.get('v')]
+ if(!stats||!Number.isSafeInteger(stats.views)||stats.views<0)return
+ views[i]=stats.views
+ const el=row.querySelector('small b')||make(row.querySelector('small'),'b')
+ const n=stats.views.toLocaleString('en-US'),likes=Number.isSafeInteger(stats.likes)&&stats.likes>=0?stats.likes.toLocaleString('en-US'):null
+ const render=v=>el.textContent=n+(v?' views':' 次觀看')+(likes===null?'':' · '+likes+(v?' likes':' 讚'))
+ pairs.push(render);render(en);count++
+ })
+ if(!count)return
+ const total=views.reduce((a,v,i)=>a+(i===63?0:v),0)
+ const redraw=v=>{
+ one('#stats div:last-child b').textContent=v?(total/1e6).toFixed(2)+'M':(total/10000).toFixed(1)+'萬'
+ one('#note').textContent=v?'YouTube · '+payload.date+' ('+count+' videos). Other views as recorded. Views are not unique. Duplicate Yahoo TV clip counted once.':'YouTube 更新 '+payload.date+'（'+count+' 支），其餘為收錄時數據。瀏覽非不重複人數，Yahoo TV 同片計一次。'
+ }
+ pairs.push(redraw);redraw(en)
+ if(order.value==='views')sortRows()
+ }catch{}
+}
+refreshYouTube()
+
 let locale;try{locale=localStorage.getItem('archiveLocale')}catch{}show(locale==='en')
 </script>
