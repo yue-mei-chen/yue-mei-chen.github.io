@@ -1,0 +1,48 @@
+name: Daily YouTube statistics
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 0 * * *'
+permissions:
+  contents: write
+concurrency: youtube-statistics
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch public statistics
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import datetime,json,os,pathlib,re,urllib.request,urllib.parse
+          key=os.environ.get('YOUTUBE_API_KEY')
+          if not key: raise SystemExit('Set the YOUTUBE_API_KEY repository secret.')
+          ids=sorted(set(re.findall(r'youtube\.com/watch\?v=([\w-]{11})',pathlib.Path('index.html').read_text())))
+          if not ids: raise SystemExit('No YouTube links found')
+          data={}
+          for i in range(0,len(ids),50):
+              query=urllib.parse.urlencode(dict(part='statistics',id=','.join(ids[i:i+50])))
+              req=urllib.request.Request('https://www.googleapis.com/youtube/v3/videos?'+query,headers={'X-Goog-Api-Key':key})
+              with urllib.request.urlopen(req,timeout=25) as response:
+                  for item in json.load(response)['items']:
+                      stats=item['statistics']
+                      if 'viewCount' not in stats: continue
+                      record={'views':int(stats['viewCount'])}
+                      if 'likeCount' in stats: record['likes']=int(stats['likeCount'])
+                      data[item['id']]=record
+          if not data: raise SystemExit('No statistics available')
+          print('Updated',len(data),'of',len(ids))
+          today=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date().isoformat()
+          pathlib.Path('youtube.json').write_text(json.dumps(dict(date=today,videos=data),sort_keys=True,indent=2)+'\n')
+          PY
+      - name: Save statistics
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add youtube.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Refresh public YouTube statistics'
+          git push origin HEAD:main
