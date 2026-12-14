@@ -35,7 +35,8 @@ article .send{margin-top:7px;padding:5px 10px;font-size:13px}
 .story .end span:before{border:2px solid #598e85;background:#faf9f3}.story .end{color:#577670}
 .story button[aria-pressed=true] span:before,.story button:hover span:before{background:#b4531f;box-shadow:0 0 0 3px #faf9f3,0 0 0 5px #cd885d}
 .story button[aria-pressed=true] span{color:#99421a}.story button:focus-visible{outline:2px solid #13685e}
-@media(max-width:360px){.story button,.story .end{font-size:13px}}body{margin-top:12px}.bar,.switch{display:flex;align-items:center}.bar{justify-content:space-between}.switch{border:1px solid #104e49;border-radius:11px;padding:2px}.switch button{border-radius:8px;min-width:44px;min-height:40px;color:#104e49;text-decoration:none;font-weight:700}.switch button[aria-pressed=true]{background:#104e49;color:white}html:lang(en) .story span{font-size:14px;line-height:1.24}html:lang(en) .story li{display:flex;align-items:start}html:lang(en) .story button{min-height:0}html:lang(en) nav strong{font-size:15px}html:lang(en) article section a{overflow-wrap:anywhere}@media(max-width:480px){html:lang(en) .story span{font-size:13px;padding:0 3px}html:lang(en) nav select{font-size:14px;padding-left:6px}html:lang(en) nav header{gap:5px}}</style><div class="bar"><small>更新截至 2026.12.14</small><div class="switch" role="group" aria-label="語言 / Language"><button lang="zh-Hant" aria-pressed="true">中</button><button lang="en" aria-pressed="false">EN</button></div></div><h1>陳月美 Chen Yue-mei</h1><ol class="story" aria-label="2026 年大事紀"><li><button type="button" data-event="春季健身報導"><time datetime="2026-05-03">05/03</time><span>美聯社報導</span></button></li><li><button type="button" data-event="秋季人物專訪"><time datetime="2026-09-28">09/28</time><span>姊妹專訪</span></button></li><li><button type="button" data-event="12/13 錦標賽"><time datetime="2026-12-13">12/13</time><span>健身錦標賽</span></button></li><li><div class="end"><div class="dots" aria-hidden="true">•••</div><span>未完待續</span></div></li></ol><div id="stats"></div>
+@media(max-width:360px){.story button,.story .end{font-size:13px}}body{margin-top:12px}.bar,.switch{display:flex;align-items:center}.bar{justify-content:space-between}.switch{border:1px solid #104e49;border-radius:11px;padding:2px}.switch button{border-radius:8px;min-width:44px;min-height:40px;color:#104e49;text-decoration:none;font-weight:700}.switch button[aria-pressed=true]{background:#104e49;color:white}html:lang(en) .story span{font-size:14px;line-height:1.24}html:lang(en) .story li{display:flex;align-items:start}html:lang(en) .story button{min-height:0}html:lang(en) nav strong{font-size:15px}html:lang(en) article section a{overflow-wrap:anywhere}@media(max-width:480px){html:lang(en) .story span{font-size:13px;padding:0 3px}html:lang(en) nav select{font-size:14px;padding-left:6px}html:lang(en) nav header{gap:5px}}</style><div class="bar"><small>更新截至 2026.12.14</small><div class="switch" role="group" aria-label="語言 / Language"><button lang="zh-Hant" aria-pressed="true">中</button><button lang="en" aria-pressed="false">EN</button></div></div><h1>陳月美 Chen Yue-mei</h1><ol class="story" aria-label="2026 年大事紀"><li><button type="button" data-event="春季健身報導"><time datetime="2026-05-03">05/03</time><span>美聯社報導</span></button></li><li><button type="button" data-event="秋季人物專訪"><time datetime="2026-09-28">09/28</time><span>姊妹專訪</span></button></li><li><button type="button" data-event="12/13 錦標賽"><time datetime="2026-12-13">12/13</time><span>健身錦標賽</span></button></li><li><div class="end"><div class="dots" aria-hidden="true">•••</div><span>未完待續</span></div></li></ol><details id="preferences" style="font-size:14px;margin:8px 0"><summary style="cursor:pointer" data-en="Privacy & analytics">隱私與流量統計</summary><p data-en="Allow Google Analytics cookies to measure visits, approximate location and clicks on stories and sharing tools? Optional. Change your choice here anytime.">是否允許使用 Google Analytics Cookie 統計造訪次數、概略地區、報導及分享按鈕點擊？拒絕不影響瀏覽，可隨時在這裡更改。</p><div class="line"><a href="https://policies.google.com/privacy" target="_blank" rel="noopener" data-en="Google privacy policy">Google 隱私權政策</a><button id="declineUsage" data-en="Decline">拒絕</button><button id="acceptUsage" data-en="Allow">允許</button></div></details>
+<div id="stats"></div>
 <div id="note"></div>
 <div class="line"><strong data-en="Highlights">精選報導</strong><button id="qrbtn" style="margin-left:auto">QR Code</button><button class="send" data-en="Share site ↗">分享網站 ↗</button></div>
 <div id="picks"></div>
@@ -234,5 +235,47 @@ modes.forEach((x,i)=>x.onclick=()=>{mode=i;filter()})
 one('#qrbtn').onclick=()=>one('#qrpop').showModal()
 one('#qrclose').onclick=()=>one('#qrpop').close()
 rows.filter(r=>r.dataset.added).forEach(r=>make(r.querySelector('small'),'em','12/14 收錄','Added Dec 14'))
+const measurement='G-HXQKZ1EEL8'
+const consentKey='archiveAnalytics'
+let opted=false
+const prefs=one('#preferences')
+function collect(){
+ if(location.hostname!=='yue-mei-chen.github.io'||!/^G-[A-Z0-9]+$/.test(measurement)||opted)return
+ opted=true
+ window.dataLayer=window.dataLayer||[]
+ window.gtag=function(){dataLayer.push(arguments)}
+ gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})
+ gtag('js',new Date())
+ gtag('config',measurement,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+'/',page_referrer:''})
+ const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+measurement;document.head.append(script)
+}
+let choice
+try{choice=localStorage.getItem(consentKey)}catch{}
+prefs.open=!choice
+if(choice==='yes')collect()
+function decide(v){
+ try{localStorage.setItem(consentKey,v)}catch{}
+ prefs.open=false
+ if(v==='yes')collect()
+ else if(opted){
+ window['ga-disable-'+measurement]=true;opted=false
+ for(let key of ['_ga','_ga_'+measurement.slice(2)])for(let domain of ['', ';domain='+location.hostname])document.cookie=key+'=;max-age=0;path=/'+domain
+ location.reload()
+ }
+}
+one('#acceptUsage').onclick=()=>decide('yes')
+one('#declineUsage').onclick=()=>decide('no')
+document.addEventListener('click',ev=>{
+ if(!opted)return
+ const target=ev.target.closest('button,a')
+ if(!target)return
+ const r=target.closest('article')||rows.find(x=>x.querySelector('section a').href===target.href)
+ const info={item_id:r?String(rows.indexOf(r)+1):'home',ui_language:en?'en':'zh'}
+ if(r&&target.matches('a'))gtag('event','article_open',{...info,content_type:r.dataset.video?'video':'article'})
+ if(target.matches('.send'))gtag('event','share_open',info)
+ if(target.matches('#sharing a,#copyLink,#nativeShare'))gtag('event','share_click',{method:target.id||target.textContent})
+ if(target.matches('#qrbtn'))gtag('event','qr_open',info)
+},true)
+
 let locale;try{locale=localStorage.getItem('archiveLocale')}catch{}show(locale==='en')
 </script>
